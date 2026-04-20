@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Single Page Form</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            margin: 20px;
+        }
+
+        .section {
+            display: none;
+        }
+
+        .active {
+            display: block;
+        }
+
+        input, select {
+            margin-bottom: 10px;
+            padding: 5px;
+            width: 250px;
+        }
+
+        button {
+            padding: 6px 10px;
+        }
+    </style>
+
+    <script>
+        function showSection(sectionId) {
+            let sections = document.getElementsByClassName("section");
+            for (let sec of sections) {
+                sec.classList.remove("active");
+            }
+            document.getElementById(sectionId).classList.add("active");
+        }
+    </script>
+
+</head>
+
+<body>
+
+<h1>Simple User System</h1>
+
+<!-- Navigation -->
+<button onclick="showSection('register')">Register</button>
+<button onclick="showSection('login')">Login</button>
+<button onclick="showSection('home')">Home</button>
+
+<hr>
+
+<!-- 🔹 Registration Form -->
+<div id="register" class="section active">
+    <h2>Registration Form</h2>
+
+    <form>
+        <label>Full Name:</label><br>
+        <input type="text" placeholder="Enter name" required><br>
+
+        <label>Email:</label><br>
+        <input type="email" required><br>
+
+        <label>Phone:</label><br>
+        <input type="tel"><br>
+
+        <label>Password:</label><br>
+        <input type="password" required><br>
+
+        <label>Gender:</label><br>
+        <input type="radio" name="gender"> Male
+        <input type="radio" name="gender"> Female<br><br>
+
+        <label>Hobbies:</label><br>
+        <input type="checkbox"> Reading
+        <input type="checkbox"> Music
+        <input type="checkbox"> Sports<br><br>
+
+        <label>Country:</label><br>
+        <select>
+            <option>India</option>
+            <option>UAE</option>
+            <option>USA</option>
+        </select><br>
+
+        <label>Date of Birth:</label><br>
+        <input type="date"><br>
+
+        <input type="submit" value="Register">
+        <input type="reset" value="Reset">
+    </form>
+</div>
+
+<!-- 🔹 Login Form -->
+<div id="login" class="section">
+    <h2>Login</h2>
+
+    <form>
+        <label>Email:</label><br>
+        <input type="email" required><br>
+
+        <label>Password:</label><br>
+        <input type="password" required><br>
+
+        <input type="submit" value="Login">
+        <input type="reset" value="Reset">
+    </form>
+</div>
+
+<!-- 🔹 Home Page -->
+<div id="home" class="section">
+    <h2>Welcome to Home Page</h2>
+
+    <p>This page shows different HTML elements.</p>
+
+    <h3>Skills</h3>
+    <ul>
+        <li>Python</li>
+        <li>HTML</li>
+        <li>CSS</li>
+    </ul>
+
+    <h3>Table</h3>
+    <table border="1">
+        <tr>
+            <th>Name</th>
+            <th>Age</th>
+        </tr>
+        <tr>
+            <td>John</td>
+            <td>25</td>
+        </tr>
+    </table>
+
+    <h3>Image</h3>
+    <img src="https://picsum.photos/300/200" alt="Random Image">
+</div>
+
+</body>
+</html>
